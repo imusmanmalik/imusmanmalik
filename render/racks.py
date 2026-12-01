@@ -18,6 +18,7 @@ from common import LOGIN, ROOT, THEMES, Fonts, graphql, write_svg
 
 TABLE_HEADING = "## Open source contributions to Kubernetes, KubeVirt, Talos Linux and Ceph"
 OTHER = "Other upstream work"
+TITLE_MAX = 120
 # Conventional commit prefix such as "fix(hostsensor): " or "docs: ".
 COMMIT_PREFIX = re.compile(r"^[a-z]+(\([^)]*\))?!?:\s*")
 
@@ -139,7 +140,10 @@ def match_device(pr, rules):
 def auto_change(pr):
     title = COMMIT_PREFIX.sub("", pr["title"].strip())
     title = title[:1].upper() + title[1:]
-    title = title.replace("|", "\\|").replace("[", "\\[").replace("]", "\\]")
+    # Upstream maintainers can edit titles, so nothing in one may become a link, image or tag.
+    title = title[:TITLE_MAX].rstrip()
+    title = re.sub(r"([\\`*_{}\[\]()#!|~])", r"\\\1", title)
+    title = title.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     return f"[{title}]({{url}}) in {pr['repo']}"
 
 
