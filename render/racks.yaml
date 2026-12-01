@@ -1,9 +1,12 @@
 # Devices with pull: true are local mirrors of the central plane.
 # Source for the rack diagram and the "Upstream fixes, rack by rack" table in
-# README.md. racks.py reads the live state of every PR on each run: merged and
+# README.md. racks.py reads the live state of every PR on each run. Merged and
 # open PRs get a marker and a table row, closed PRs drop out of both.
 # In "change", {url} is replaced with the PR link.
-# New upstream PRs that are not listed here show up in the job summary.
+# Upstream PRs without a "prs" entry are placed on the first device whose
+# "repos" pattern matches, label rules first, then exact names, then globs.
+# A label rule matches when the PR has any of its labels. PRs that match no
+# device land under "Other upstream work". List a PR under "ignored" to hide it.
 racks:
   - id: A
     role: control plane
@@ -13,6 +16,9 @@ racks:
         pull: true
       - name: Kubernetes control plane
         tools: apiserver  etcd  scheduler  controllers
+        repos:
+          - kubernetes/kubernetes
+          - "etcd-io/*"
         prs:
           - url: https://github.com/kubernetes/kubernetes/pull/141742
             change: "[Taint eviction reports deletion latency in seconds]({url})"
@@ -20,18 +26,40 @@ racks:
             change: "[Scheduler volumebinding no longer panics]({url}) when a CSIStorageCapacity has no capacity"
       - name: Bare metal provisioning
         tools: Cluster API  Metal3  Ironic  MAAS  iPXE
+        repos:
+          - spectrocloud-public/cluster-api-provider-maas
+          - "kubernetes-sigs/cluster-api*"
+          - "metal3-io/*"
+          - "tinkerbell/*"
+          - "openstack/ironic*"
         prs:
           - url: https://github.com/spectrocloud-public/cluster-api-provider-maas/pull/121
             change: "[Worker replica count can be set]({url}) in the Cluster API MAAS provider"
       - name: Multi-cluster
         tools: Karmada  Kamaji  k0rdent  Rancher
+        repos:
+          - "karmada-io/*"
+          - clastix/kamaji
+          - "k0rdent/*"
+          - "rancher/*"
       - name: GitOps
         tools: Argo CD  Flux  kro  kapp-controller
+        repos:
+          - "argoproj/*"
+          - "fluxcd/*"
+          - kubernetes-sigs/kro
+          - "carvel-dev/*"
         prs:
           - url: https://github.com/carvel-dev/kapp-controller/pull/1259
             change: "[kapp-controller default sync period is configurable]({url})"
       - name: Policy and supply chain
         tools: Kyverno  Kubescape  Sigstore  SBOM
+        repos:
+          - "kyverno/*"
+          - "kubescape/*"
+          - "sigstore/*"
+          - "kubewarden/*"
+          - "slsa-framework/*"
         security: true
         prs:
           - url: https://github.com/kubescape/storage/pull/537
@@ -40,12 +68,30 @@ racks:
             change: "[Kubescape host sensor caps file reads from paths that a process names]({url})"
       - name: Secrets and PKI
         tools: Vault  OpenBao  cert-manager  SOPS
+        repos:
+          - "hashicorp/vault*"
+          - "openbao/*"
+          - "cert-manager/*"
+          - "getsops/*"
         security: true
       - name: Identity and zero trust
         tools: Keycloak  SPIFFE  Teleport  OpenZiti
+        repos:
+          - "keycloak/*"
+          - "spiffe/*"
+          - gravitational/teleport
+          - "openziti/*"
         security: true
       - name: Observability
         tools: OpenTelemetry  VictoriaMetrics  Perses
+        repos:
+          - "open-telemetry/*"
+          - "VictoriaMetrics/*"
+          - "perses/*"
+          - "prometheus/*"
+          - "prometheus-community/*"
+          - "monitoring-mixins/*"
+          - "grafana/*"
         maintains:
           - imusmanmalik/cert-manager-mixin
   - id: B
@@ -56,6 +102,15 @@ racks:
         pull: true
       - name: GPU inference and batch
         tools: vLLM  llm-d  KServe  Kueue  DRA
+        repos:
+          - repo: kubernetes/kubernetes
+            labels:
+              - wg/device-management
+          - "vllm-project/*"
+          - "llm-d/*"
+          - "kserve/*"
+          - kubernetes-sigs/kueue
+          - "NVIDIA/*"
         prs:
           - url: https://github.com/kubernetes/kubernetes/pull/143790
             change: "[DRA device taint eviction no longer counts terminating pods]({url})"
@@ -63,14 +118,30 @@ racks:
             change: "[DRA scheduler skips the extended resource claim on device plugin nodes]({url})"
       - name: VMs and microVMs
         tools: KubeVirt  Cloud Hypervisor  Firecracker
+        repos:
+          - "kubevirt/*"
+          - "cloud-hypervisor/*"
+          - "firecracker-microvm/*"
         prs:
           - url: https://github.com/kubevirt/kubevirt/pull/19783
             change: "[Bug report](https://github.com/kubevirt/kubevirt/issues/19782) and [fix]({url}) for a KubeVirt live migration that fails on the way back to its source node"
       - name: Confidential VMs and containers
         tools: Confidential Containers  SEV-SNP  TDX
+        repos:
+          - "confidential-containers/*"
         security: true
       - name: Node agent
         tools: kubelet  containerd  runc  NRI
+        repos:
+          - repo: kubernetes/kubernetes
+            labels:
+              - sig/node
+          - repo: kubernetes/website
+            labels:
+              - sig/node
+          - "containerd/*"
+          - "opencontainers/*"
+          - containers/nri-plugins
         prs:
           - url: https://github.com/kubernetes/kubernetes/pull/142665
             change: "[kubelet FileKeyRef parsing]({url}) handles optional files, empty values and whitespace"
@@ -80,18 +151,39 @@ racks:
             change: "[Kubernetes docs for env file syntax and optional FileKeyRef]({url})"
       - name: Pod network
         tools: OVN-Kubernetes  Cilium  Multus
+        repos:
+          - "ovn-kubernetes/*"
+          - "cilium/*"
+          - "k8snetworkplumbingwg/*"
+          - "kubeovn/*"
         prs:
           - url: https://github.com/ovn-kubernetes/ovn-kubernetes/pull/6735
             change: "[OVN-Kubernetes UDN host isolation degrades instead of failing node startup]({url}). The kubelet cgroup path is configurable, so it runs on hosts without systemd such as Talos"
       - name: Service mesh and load balancing
         tools: Istio  Envoy  HAProxy  LoxiLB
+        repos:
+          - "istio/*"
+          - "envoyproxy/*"
+          - "haproxy/*"
+          - "haproxytech/*"
+          - "loxilb-io/*"
       - name: BGP to the host
         tools: BIRD  FRR  ECMP
+        repos:
+          - siderolabs/extensions
+          - "FRRouting/*"
+          - CZ-NIC/bird
         prs:
           - url: https://github.com/siderolabs/extensions/pull/1067
             change: "[bird2 starts in Talos maintenance mode]({url}), so a BGP-to-host node gets its address before the container runtime runs"
       - name: Immutable OS
         tools: Talos Linux  Kairos  Flatcar  bootc
+        repos:
+          - "siderolabs/*"
+          - "kairos-io/*"
+          - mudler/yip
+          - "flatcar/*"
+          - containers/bootc
         prs:
           - url: https://github.com/mudler/yip/pull/257
             change: "[yip partition growth no longer mixes sectors and bytes]({url}) on Kairos nodes"
@@ -103,6 +195,9 @@ racks:
             change: "[Talos cloud controller manager docs show the kubelet patch for Talos v1.14]({url})"
       - name: Linux kernel
         tools: eBPF  nftables  XFRM IPsec  Tetragon
+        repos:
+          - siderolabs/pkgs
+          - torvalds/linux
         security: true
         prs:
           - url: https://github.com/siderolabs/pkgs/pull/1663
@@ -122,24 +217,48 @@ racks:
         pull: true
       - name: Ceph
         tools: Rook  RBD  CephFS  KMIP encryption
+        repos:
+          - "ceph/*"
+          - "rook/*"
         security: true
         prs:
           - url: https://github.com/ceph/ceph-csi/pull/5722
             change: "[ceph-csi Helm chart passes `POD_NAMESPACE`]({url}), so the KMIP secret lookup for volume encryption finds its secret"
       - name: Databases
         tools: CloudNativePG  TimescaleDB  PostGIS
+        repos:
+          - "cloudnative-pg/*"
+          - "timescale/*"
+          - "postgis/*"
         maintains:
           - imusmanmalik/cloudnative-pg-timescaledb-postgis-containers
       - name: Streaming
         tools: Kafka  NATS  Redpanda
+        repos:
+          - apache/kafka
+          - "nats-io/*"
+          - "redpanda-data/*"
       - name: Object storage
         tools: Ceph RGW  Garage  SeaweedFS  RustFS
+        repos:
+          - "seaweedfs/*"
+          - "rustfs/*"
       - name: Replicated block
         tools: LINSTOR  DRBD  Longhorn
+        repos:
+          - "LINBIT/*"
+          - "piraeusdatastore/*"
+          - "longhorn/*"
       - name: Local NVMe
         tools: OpenEBS  TopoLVM  LVM
+        repos:
+          - "openebs/*"
+          - "topolvm/*"
       - name: Backup
         tools: Velero  CSI snapshots  object lock
+        repos:
+          - "vmware-tanzu/velero*"
+          - "kubernetes-csi/*"
         prs:
           - url: https://github.com/kubernetes-csi/external-provisioner/pull/1628
             change: "[csi-provisioner starts the snapshot finalizer sweep once the VolumeSnapshot API is served]({url})"

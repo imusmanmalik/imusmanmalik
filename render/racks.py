@@ -1,10 +1,15 @@
 """Render assets/racks-{light,dark}.svg and the upstream table in README.md.
 
-Device LEDs and table rows come from the live state of the pull requests in
-racks.yaml, so the diagram and the table always agree.
+Device LEDs and table rows come from the live state of the pull requests, so
+the diagram and the table always agree. A hand-written entry in racks.yaml
+places a pull request with its own text. Every other open or merged upstream
+pull request goes to the first device whose repos pattern matches, or to
+"Other upstream work" when none does.
 """
 
+import fnmatch
 import os
+import re
 import sys
 
 import yaml
@@ -12,6 +17,9 @@ import yaml
 from common import LOGIN, ROOT, THEMES, Fonts, graphql, write_svg
 
 TABLE_HEADING = "## Open source contributions to Kubernetes, KubeVirt, Talos Linux and Ceph"
+OTHER = "Other upstream work"
+# Conventional commit prefix such as "fix(hostsensor): " or "docs: ".
+COMMIT_PREFIX = re.compile(r"^[a-z]+(\([^)]*\))?!?:\s*")
 
 SIZES = {
     "dev": ("sans-med", 13.5, 0),
@@ -77,14 +85,29 @@ def upstream_prs():
     query($q: String!, $after: String) {
       search(query: $q, type: ISSUE, first: 100, after: $after) {
         pageInfo { hasNextPage endCursor }
-        nodes { ... on PullRequest { url state title } }
+        nodes {
+          ... on PullRequest {
+            url state title
+            repository { nameWithOwner }
+            labels(first: 50) { nodes { name } }
+          }
+        }
       }
     }"""
     prs = []
     after = None
     while True:
-        data = graphql(query, {"q": f"author:{LOGIN} is:pr -user:{LOGIN} is:public", "after": after})["search"]
-        prs += [n for n in data["nodes"] if n]
+        q = f"author:{LOGIN} is:pr -user:{LOGIN} is:public sort:created-desc"
+        data = graphql(query, {"q": q, "after": after})["search"]
+        for node in data["nodes"]:
+            if node:
+                prs.append({
+                    "url": node["url"],
+                    "state": node["state"],
+                    "title": node["title"],
+                    "repo": node["repository"]["nameWithOwner"],
+                    "labels": {label["name"] for label in node["labels"]["nodes"]},
+                })
         if not data["pageInfo"]["hasNextPage"]:
             return prs
         after = data["pageInfo"]["endCursor"]
@@ -92,6 +115,50 @@ def upstream_prs():
 
 def pr_urls(racks):
     return [pr["url"] for r in racks for d in r["devices"] for pr in d.get("prs", [])]
+
+
+def device_patterns(racks):
+    """Return (pattern, labels, device) with label rules first, then exact repos, then globs."""
+    rules = []
+    for rack in racks:
+        for device in rack["devices"]:
+            for entry in device.get("repos", []):
+                if isinstance(entry, str):
+                    entry = {"repo": entry}
+                rules.append((entry["repo"], set(entry.get("labels", [])), device))
+    return sorted(rules, key=lambda rule: (not rule[1], "*" in rule[0]))
+
+
+def match_device(pr, rules):
+    for pattern, labels, device in rules:
+        if fnmatch.fnmatchcase(pr["repo"], pattern) and (not labels or labels & pr["labels"]):
+            return device
+    return None
+
+
+def auto_change(pr):
+    title = COMMIT_PREFIX.sub("", pr["title"].strip())
+    title = title[:1].upper() + title[1:]
+    title = title.replace("|", "\\|").replace("[", "\\[").replace("]", "\\]")
+    return f"[{title}]({{url}}) in {pr['repo']}"
+
+
+def place_upstream(racks, ignored, upstream):
+    known = set(pr_urls(racks)) | set(ignored)
+    rules = device_patterns(racks)
+    states = {}
+    other = []
+    for pr in upstream:
+        if pr["url"] in known or pr["state"] == "CLOSED":
+            continue
+        states[pr["url"]] = pr["state"]
+        entry = {"url": pr["url"], "change": auto_change(pr), "repo": pr["repo"]}
+        device = match_device(pr, rules)
+        if device is None:
+            other.append(entry)
+        else:
+            device.setdefault("prs", []).append(entry)
+    return states, other
 
 
 def device_leds(device, states):
@@ -313,7 +380,7 @@ def build_svg(theme, fonts, racks, states):
     return svg, overflow
 
 
-def table_markdown(racks, states):
+def table_markdown(racks, states, other):
     rows = []
     for rack in racks:
         first = True
@@ -326,6 +393,11 @@ def table_markdown(racks, states):
                 first = False
                 change = entry["change"].replace("{url}", entry["url"])
                 rows.append(f"| {label} | {device['name']} | {change} | <kbd>{state}</kbd> |")
+    for n, entry in enumerate(other):
+        label = f"**{OTHER}**" if n == 0 else ""
+        state = "merged" if states[entry["url"]] == "MERGED" else "in review"
+        change = entry["change"].replace("{url}", entry["url"])
+        rows.append(f"| {label} | {entry['repo']} | {change} | <kbd>{state}</kbd> |")
     return "\n".join([
         TABLE_HEADING,
         "",
@@ -349,13 +421,11 @@ def update_readme(table):
         fh.write(readme[:start] + table + readme[end:])
 
 
-def report_unmapped(racks, ignored):
-    mapped = set(pr_urls(racks)) | set(ignored)
-    lines = [f"- {pr['state'].lower()} {pr['url']} {pr['title']}" for pr in upstream_prs()
-             if pr["url"] not in mapped and pr["state"] != "CLOSED"]
-    if not lines:
+def report_other(other):
+    if not other:
         return
-    message = "Upstream pull requests not placed in racks.yaml:\n" + "\n".join(lines) + "\n"
+    lines = [f"- {entry['url']}" for entry in other]
+    message = f"Pull requests under {OTHER}. Add their repo to a device in racks.yaml to place them in a rack:\n" + "\n".join(lines) + "\n"
     print(message)
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
@@ -367,13 +437,15 @@ def main():
     config = load_config()
     racks = config["racks"]
     states = pr_states(pr_urls(racks))
+    auto_states, other = place_upstream(racks, config.get("ignored", []), upstream_prs())
+    states.update(auto_states)
     for theme in THEMES:
         svg, overflow = build_svg(theme, Fonts(SIZES), racks, states)
         if overflow:
             sys.exit(f"text overflows its device: {', '.join(overflow)}")
         print(write_svg("racks", theme, svg))
-    update_readme(table_markdown(racks, states))
-    report_unmapped(racks, config.get("ignored", []))
+    update_readme(table_markdown(racks, states, other))
+    report_other(other)
 
 
 if __name__ == "__main__":
