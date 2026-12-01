@@ -61,7 +61,10 @@ The diagram is the platform I build. Each marker in it is a pull request in this
 |  | Kubernetes control plane | [Scheduler volumebinding no longer panics](https://github.com/kubernetes/kubernetes/pull/143949) when a CSIStorageCapacity has no capacity | <kbd>in review</kbd> |
 |  | Bare metal provisioning | [Worker replica count can be set](https://github.com/spectrocloud-public/cluster-api-provider-maas/pull/121) in the Cluster API MAAS provider | <kbd>in review</kbd> |
 |  | GitOps | [kapp-controller default sync period is configurable](https://github.com/carvel-dev/kapp-controller/pull/1259) | <kbd>merged</kbd> |
+|  | Policy and supply chain | [Kubescape storage queues requests only after authentication](https://github.com/kubescape/storage/pull/537) and caps the number of queues | <kbd>merged</kbd> |
+|  | Policy and supply chain | [Kubescape host sensor caps file reads from paths that a process names](https://github.com/kubescape/node-agent/pull/1191) | <kbd>merged</kbd> |
 | **B** compute | GPU inference and batch | [DRA device taint eviction no longer counts terminating pods](https://github.com/kubernetes/kubernetes/pull/143790) | <kbd>merged</kbd> |
+|  | GPU inference and batch | [DRA scheduler skips the extended resource claim on device plugin nodes](https://github.com/kubernetes/kubernetes/pull/144341) | <kbd>in review</kbd> |
 |  | VMs and microVMs | [Bug report](https://github.com/kubevirt/kubevirt/issues/19782) and [fix](https://github.com/kubevirt/kubevirt/pull/19783) for a KubeVirt live migration that fails on the way back to its source node | <kbd>in review</kbd> |
 |  | Node agent | [kubelet FileKeyRef parsing](https://github.com/kubernetes/kubernetes/pull/142665) handles optional files, empty values and whitespace | <kbd>merged</kbd> |
 |  | Node agent | [kubelet uses the last definition of a duplicated key in env files](https://github.com/kubernetes/kubernetes/pull/143947) | <kbd>in review</kbd> |
@@ -71,10 +74,12 @@ The diagram is the platform I build. Each marker in it is a pull request in this
 |  | Immutable OS | [yip partition growth no longer mixes sectors and bytes](https://github.com/mudler/yip/pull/257) on Kairos nodes | <kbd>merged</kbd> |
 |  | Immutable OS | [kairos-init tries the epel-release package first on RHEL](https://github.com/kairos-io/kairos-init/pull/327) | <kbd>merged</kbd> |
 |  | Immutable OS | [kairos-init drops python3-pynvim from Debian base packages](https://github.com/kairos-io/kairos-init/pull/150) | <kbd>merged</kbd> |
+|  | Immutable OS | [Talos cloud controller manager docs show the kubelet patch for Talos v1.14](https://github.com/siderolabs/talos-cloud-controller-manager/pull/377) | <kbd>in review</kbd> |
 |  | Linux kernel | Talos kernel builds with [`CONFIG_XFRM_INTERFACE`](https://github.com/siderolabs/pkgs/pull/1663) for route-based IPsec | <kbd>merged</kbd> |
 |  | Linux kernel | Talos kernel builds with [`CONFIG_NFT_SOCKET`](https://github.com/siderolabs/pkgs/pull/1625) for socket matching in nftables | <kbd>merged</kbd> |
 |  | Linux kernel | [xfrm uses software GSO for inner tunnels](https://lore.kernel.org/netdev/?q=%22use+software+GSO+for+inner+tunnels%22) when the device has no crypto offload | <kbd>posted to netdev</kbd> |
 | **C** storage | Ceph | [ceph-csi Helm chart passes `POD_NAMESPACE`](https://github.com/ceph/ceph-csi/pull/5722), so the KMIP secret lookup for volume encryption finds its secret | <kbd>merged</kbd> |
+|  | Backup | [csi-provisioner starts the snapshot finalizer sweep once the VolumeSnapshot API is served](https://github.com/kubernetes-csi/external-provisioner/pull/1628) | <kbd>in review</kbd> |
 
 ## Platform engineering stack, from bare metal Kubernetes to AI inference
 

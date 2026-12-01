@@ -31,8 +31,13 @@ racks:
           - url: https://github.com/carvel-dev/kapp-controller/pull/1259
             change: "[kapp-controller default sync period is configurable]({url})"
       - name: Policy and supply chain
-        tools: Kyverno  Sigstore  SLSA  SBOM
+        tools: Kyverno  Kubescape  Sigstore  SBOM
         security: true
+        prs:
+          - url: https://github.com/kubescape/storage/pull/537
+            change: "[Kubescape storage queues requests only after authentication]({url}) and caps the number of queues"
+          - url: https://github.com/kubescape/node-agent/pull/1191
+            change: "[Kubescape host sensor caps file reads from paths that a process names]({url})"
       - name: Secrets and PKI
         tools: Vault  OpenBao  cert-manager  SOPS
         security: true
@@ -54,6 +59,8 @@ racks:
         prs:
           - url: https://github.com/kubernetes/kubernetes/pull/143790
             change: "[DRA device taint eviction no longer counts terminating pods]({url})"
+          - url: https://github.com/kubernetes/kubernetes/pull/144341
+            change: "[DRA scheduler skips the extended resource claim on device plugin nodes]({url})"
       - name: VMs and microVMs
         tools: KubeVirt  Cloud Hypervisor  Firecracker
         prs:
@@ -92,6 +99,8 @@ racks:
             change: "[kairos-init tries the epel-release package first on RHEL]({url})"
           - url: https://github.com/kairos-io/kairos-init/pull/150
             change: "[kairos-init drops python3-pynvim from Debian base packages]({url})"
+          - url: https://github.com/siderolabs/talos-cloud-controller-manager/pull/377
+            change: "[Talos cloud controller manager docs show the kubelet patch for Talos v1.14]({url})"
       - name: Linux kernel
         tools: eBPF  nftables  XFRM IPsec  Tetragon
         security: true
@@ -131,6 +140,9 @@ racks:
         tools: OpenEBS  TopoLVM  LVM
       - name: Backup
         tools: Velero  CSI snapshots  object lock
+        prs:
+          - url: https://github.com/kubernetes-csi/external-provisioner/pull/1628
+            change: "[csi-provisioner starts the snapshot finalizer sweep once the VolumeSnapshot API is served]({url})"
 
 # Upstream PRs that stay out of the diagram: docs typos, chart bumps, small fixes.
 ignored:
