@@ -140,7 +140,7 @@ Compliance           # ISO 27001, VDS 3473, BSI IT-Grundschutz, NIS2, KRITIS,
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-  <img alt="GitHub activity of Usman Malik. 31 pull requests merged in 26 upstream projects and 2,132 contributions in the last year. Top languages by contribution are Go 50%, HCL 17%, PLpgSQL 10%." src="assets/stats-light.svg">
+  <img alt="GitHub activity of Usman Malik. 31 pull requests merged in 26 upstream projects and 2,134 contributions in the last year. Top languages by contribution are Go 50%, HCL 17%, PLpgSQL 10%." src="assets/stats-light.svg">
 </picture>
 
 <picture>
