@@ -59,6 +59,7 @@ The diagram is the platform I build. Each marker in it is a pull request in this
 | :-- | :-- | :-- | :-- |
 | **A** control plane | Kubernetes control plane | [Taint eviction reports deletion latency in seconds](https://github.com/kubernetes/kubernetes/pull/141742) | <kbd>merged</kbd> |
 |  | Kubernetes control plane | [Scheduler volumebinding no longer panics](https://github.com/kubernetes/kubernetes/pull/143949) when a CSIStorageCapacity has no capacity | <kbd>in review</kbd> |
+|  | Kubernetes control plane | [VolumeBinding: score a StorageClass whose CSIStorageCapacity reports no capacity](https://github.com/kubernetes/kubernetes/pull/144695) in kubernetes/kubernetes | <kbd>in review</kbd> |
 |  | Bare metal provisioning | [Worker replica count can be set](https://github.com/spectrocloud-public/cluster-api-provider-maas/pull/121) in the Cluster API MAAS provider | <kbd>in review</kbd> |
 |  | GitOps | [kapp-controller default sync period is configurable](https://github.com/carvel-dev/kapp-controller/pull/1259) | <kbd>merged</kbd> |
 |  | Policy and supply chain | [Kubescape storage queues requests only after authentication](https://github.com/kubescape/storage/pull/537) and caps the number of queues | <kbd>merged</kbd> |
@@ -140,7 +141,7 @@ Compliance           # ISO 27001, VDS 3473, BSI IT-Grundschutz, NIS2, KRITIS,
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-  <img alt="GitHub activity of Usman Malik. 31 pull requests merged in 26 upstream projects and 2,136 contributions in the last year. Top languages by contribution are Go 49%, HCL 17%, Python 10%." src="assets/stats-light.svg">
+  <img alt="GitHub activity of Usman Malik. 31 pull requests merged in 26 upstream projects and 2,137 contributions in the last year. Top languages by contribution are Go 50%, HCL 17%, Python 10%." src="assets/stats-light.svg">
 </picture>
 
 <picture>
