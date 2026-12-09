@@ -81,6 +81,7 @@ The diagram is the platform I build. Each marker in it is a pull request in this
 |  | Linux kernel | [xfrm uses software GSO for inner tunnels](https://lore.kernel.org/netdev/?q=%22use+software+GSO+for+inner+tunnels%22) when the device has no crypto offload | <kbd>posted to netdev</kbd> |
 | **C** storage | Ceph | [ceph-csi Helm chart passes `POD_NAMESPACE`](https://github.com/ceph/ceph-csi/pull/5722), so the KMIP secret lookup for volume encryption finds its secret | <kbd>merged</kbd> |
 |  | Backup | [csi-provisioner starts the snapshot finalizer sweep once the VolumeSnapshot API is served](https://github.com/kubernetes-csi/external-provisioner/pull/1628) | <kbd>in review</kbd> |
+| **Other upstream work** | prometheus-operator/prometheus-operator | [Validate regexp matchers in AlertmanagerConfig](https://github.com/prometheus-operator/prometheus-operator/pull/9071) in prometheus-operator/prometheus-operator | <kbd>merged</kbd> |
 
 ## Platform engineering stack, from bare metal Kubernetes to AI inference
 
@@ -141,7 +142,7 @@ Compliance           # ISO 27001, VDS 3473, BSI IT-Grundschutz, NIS2, KRITIS,
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-  <img alt="GitHub activity of Usman Malik. 31 pull requests merged in 26 upstream projects and 2,136 contributions in the last year. Top languages by contribution are Go 50%, HCL 17%, Python 10%." src="assets/stats-light.svg">
+  <img alt="GitHub activity of Usman Malik. 32 pull requests merged in 27 upstream projects and 2,139 contributions in the last year. Top languages by contribution are Go 51%, HCL 16%, Python 9%." src="assets/stats-light.svg">
 </picture>
 
 <picture>
