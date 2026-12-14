@@ -59,6 +59,7 @@ The diagram is the platform I build. Each marker in it is a pull request in this
 | :-- | :-- | :-- | :-- |
 | **A** control plane | Kubernetes control plane | [Taint eviction reports deletion latency in seconds](https://github.com/kubernetes/kubernetes/pull/141742) | <kbd>merged</kbd> |
 |  | Kubernetes control plane | [Scheduler volumebinding no longer panics](https://github.com/kubernetes/kubernetes/pull/143949) when a CSIStorageCapacity has no capacity | <kbd>in review</kbd> |
+|  | Kubernetes control plane | [Handle PVC tombstones in onPVCDelete](https://github.com/kubernetes/kubernetes/pull/144918) in kubernetes/kubernetes | <kbd>in review</kbd> |
 |  | Kubernetes control plane | [VolumeBinding: score a StorageClass whose CSIStorageCapacity reports no capacity](https://github.com/kubernetes/kubernetes/pull/144695) in kubernetes/kubernetes | <kbd>in review</kbd> |
 |  | Bare metal provisioning | [Worker replica count can be set](https://github.com/spectrocloud-public/cluster-api-provider-maas/pull/121) in the Cluster API MAAS provider | <kbd>in review</kbd> |
 |  | GitOps | [kapp-controller default sync period is configurable](https://github.com/carvel-dev/kapp-controller/pull/1259) | <kbd>merged</kbd> |
@@ -67,10 +68,13 @@ The diagram is the platform I build. Each marker in it is a pull request in this
 | **B** compute | GPU inference and batch | [DRA device taint eviction no longer counts terminating pods](https://github.com/kubernetes/kubernetes/pull/143790) | <kbd>merged</kbd> |
 |  | GPU inference and batch | [DRA scheduler skips the extended resource claim on device plugin nodes](https://github.com/kubernetes/kubernetes/pull/144341) | <kbd>in review</kbd> |
 |  | VMs and microVMs | [Bug report](https://github.com/kubevirt/kubevirt/issues/19782) and [fix](https://github.com/kubevirt/kubevirt/pull/19783) for a KubeVirt live migration that fails on the way back to its source node | <kbd>in review</kbd> |
+|  | VMs and microVMs | [Handle tombstones in the ResourceQuota delete handler](https://github.com/kubevirt/kubevirt/pull/20339) in kubevirt/kubevirt | <kbd>in review</kbd> |
+|  | VMs and microVMs | [Match launcher pods of VMIs with long names](https://github.com/kubevirt/kubevirt/pull/20338) in kubevirt/kubevirt | <kbd>in review</kbd> |
 |  | Node agent | [kubelet FileKeyRef parsing](https://github.com/kubernetes/kubernetes/pull/142665) handles optional files, empty values and whitespace | <kbd>merged</kbd> |
 |  | Node agent | [kubelet uses the last definition of a duplicated key in env files](https://github.com/kubernetes/kubernetes/pull/143947) | <kbd>in review</kbd> |
 |  | Node agent | [Kubernetes docs for env file syntax and optional FileKeyRef](https://github.com/kubernetes/website/pull/59013) | <kbd>merged</kbd> |
 |  | Pod network | [OVN-Kubernetes UDN host isolation degrades instead of failing node startup](https://github.com/ovn-kubernetes/ovn-kubernetes/pull/6735). The kubelet cgroup path is configurable, so it runs on hosts without systemd such as Talos | <kbd>merged</kbd> |
+|  | Pod network | [Libovsdb/ops: return lookup errors from predicate deletes](https://github.com/ovn-kubernetes/ovn-kubernetes/pull/7519) in ovn-kubernetes/ovn-kubernetes | <kbd>in review</kbd> |
 |  | BGP to the host | [bird2 starts in Talos maintenance mode](https://github.com/siderolabs/extensions/pull/1067), so a BGP-to-host node gets its address before the container runtime runs | <kbd>merged</kbd> |
 |  | Immutable OS | [yip partition growth no longer mixes sectors and bytes](https://github.com/mudler/yip/pull/257) on Kairos nodes | <kbd>merged</kbd> |
 |  | Immutable OS | [kairos-init tries the epel-release package first on RHEL](https://github.com/kairos-io/kairos-init/pull/327) | <kbd>merged</kbd> |
@@ -80,8 +84,13 @@ The diagram is the platform I build. Each marker in it is a pull request in this
 |  | Linux kernel | Talos kernel builds with [`CONFIG_NFT_SOCKET`](https://github.com/siderolabs/pkgs/pull/1625) for socket matching in nftables | <kbd>merged</kbd> |
 |  | Linux kernel | [xfrm uses software GSO for inner tunnels](https://lore.kernel.org/netdev/?q=%22use+software+GSO+for+inner+tunnels%22) when the device has no crypto offload | <kbd>posted to netdev</kbd> |
 | **C** storage | Ceph | [ceph-csi Helm chart passes `POD_NAMESPACE`](https://github.com/ceph/ceph-csi/pull/5722), so the KMIP secret lookup for volume encryption finds its secret | <kbd>merged</kbd> |
+|  | Ceph | [Use int for the length checks in DecomposeCSIID](https://github.com/ceph/ceph-csi/pull/6825) in ceph/ceph-csi | <kbd>in review</kbd> |
 |  | Backup | [csi-provisioner starts the snapshot finalizer sweep once the VolumeSnapshot API is served](https://github.com/kubernetes-csi/external-provisioner/pull/1628) | <kbd>in review</kbd> |
-| **Other upstream work** | OpenKMIP/PyKMIP | [Allow the server to bind to an IPv6 address](https://github.com/OpenKMIP/PyKMIP/pull/745) in OpenKMIP/PyKMIP | <kbd>in review</kbd> |
+| **Other upstream work** | spidernet-io/spiderpool | [Handle tombstones in informer delete handlers](https://github.com/spidernet-io/spiderpool/pull/5943) in spidernet-io/spiderpool | <kbd>in review</kbd> |
+|  | kubernetes-sigs/cloud-provider-kind | [Handle tombstones in the Gateway delete handler](https://github.com/kubernetes-sigs/cloud-provider-kind/pull/509) in kubernetes-sigs/cloud-provider-kind | <kbd>in review</kbd> |
+|  | kubernetes/ingress-gce | [Handle tombstones in Ingress and Node delete handlers](https://github.com/kubernetes/ingress-gce/pull/3398) in kubernetes/ingress-gce | <kbd>in review</kbd> |
+|  | kubernetes/cloud-provider-aws | [Handle node tombstones in the delete handler](https://github.com/kubernetes/cloud-provider-aws/pull/1550) in kubernetes/cloud-provider-aws | <kbd>in review</kbd> |
+|  | OpenKMIP/PyKMIP | [Allow the server to bind to an IPv6 address](https://github.com/OpenKMIP/PyKMIP/pull/745) in OpenKMIP/PyKMIP | <kbd>in review</kbd> |
 |  | prometheus-operator/prometheus-operator | [Validate regexp matchers in AlertmanagerConfig](https://github.com/prometheus-operator/prometheus-operator/pull/9071) in prometheus-operator/prometheus-operator | <kbd>merged</kbd> |
 
 ## Platform engineering stack, from bare metal Kubernetes to AI inference
@@ -143,7 +152,7 @@ Compliance           # ISO 27001, VDS 3473, BSI IT-Grundschutz, NIS2, KRITIS,
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-  <img alt="GitHub activity of Usman Malik. 32 pull requests merged in 27 upstream projects and 2,198 contributions in the last year. Top languages by contribution are Go 42%, Shell 19%, HCL 13%." src="assets/stats-light.svg">
+  <img alt="GitHub activity of Usman Malik. 32 pull requests merged in 27 upstream projects and 2,212 contributions in the last year. Top languages by contribution are Go 47%, Shell 17%, HCL 12%." src="assets/stats-light.svg">
 </picture>
 
 <picture>
