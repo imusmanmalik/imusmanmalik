@@ -74,6 +74,8 @@ racks:
           - "cert-manager/*"
           - "getsops/*"
         security: true
+        maintains:
+          - imusmanmalik/pykmip-oci
       - name: Identity and zero trust
         tools: Keycloak  SPIFFE  Teleport  OpenZiti
         repos:
