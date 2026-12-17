@@ -58,13 +58,15 @@ The diagram is the platform I build. Each marker in it is a pull request in this
 | Rack | Component | What changed | State |
 | :-- | :-- | :-- | :-- |
 | **A** control plane | Kubernetes control plane | [Taint eviction reports deletion latency in seconds](https://github.com/kubernetes/kubernetes/pull/141742) | <kbd>merged</kbd> |
-|  | Kubernetes control plane | [Scheduler volumebinding no longer panics](https://github.com/kubernetes/kubernetes/pull/143949) when a CSIStorageCapacity has no capacity | <kbd>in review</kbd> |
+|  | Kubernetes control plane | [Scheduler volumebinding no longer panics](https://github.com/kubernetes/kubernetes/pull/143949) when a CSIStorageCapacity has no capacity | <kbd>merged</kbd> |
 |  | Kubernetes control plane | [Handle PVC tombstones in onPVCDelete](https://github.com/kubernetes/kubernetes/pull/144918) in kubernetes/kubernetes | <kbd>in review</kbd> |
 |  | Kubernetes control plane | [VolumeBinding: score a StorageClass whose CSIStorageCapacity reports no capacity](https://github.com/kubernetes/kubernetes/pull/144695) in kubernetes/kubernetes | <kbd>in review</kbd> |
 |  | Bare metal provisioning | [Worker replica count can be set](https://github.com/spectrocloud-public/cluster-api-provider-maas/pull/121) in the Cluster API MAAS provider | <kbd>in review</kbd> |
+|  | Bare metal provisioning | [:bug: Case-encode module paths in clusterctl goproxy requests](https://github.com/kubernetes-sigs/cluster-api/pull/14642) in kubernetes-sigs/cluster-api | <kbd>in review</kbd> |
 |  | GitOps | [kapp-controller default sync period is configurable](https://github.com/carvel-dev/kapp-controller/pull/1259) | <kbd>merged</kbd> |
 |  | Policy and supply chain | [Kubescape storage queues requests only after authentication](https://github.com/kubescape/storage/pull/537) and caps the number of queues | <kbd>merged</kbd> |
 |  | Policy and supply chain | [Kubescape host sensor caps file reads from paths that a process names](https://github.com/kubescape/node-agent/pull/1191) | <kbd>merged</kbd> |
+|  | Secrets and PKI | [Reset the FileCertificateSource failure count after a good reload](https://github.com/cert-manager/cert-manager/pull/9755) in cert-manager/cert-manager | <kbd>in review</kbd> |
 | **B** compute | GPU inference and batch | [DRA device taint eviction no longer counts terminating pods](https://github.com/kubernetes/kubernetes/pull/143790) | <kbd>merged</kbd> |
 |  | GPU inference and batch | [DRA scheduler skips the extended resource claim on device plugin nodes](https://github.com/kubernetes/kubernetes/pull/144341) | <kbd>in review</kbd> |
 |  | VMs and microVMs | [Bug report](https://github.com/kubevirt/kubevirt/issues/19782) and [fix](https://github.com/kubevirt/kubevirt/pull/19783) for a KubeVirt live migration that fails on the way back to its source node | <kbd>in review</kbd> |
@@ -74,20 +76,21 @@ The diagram is the platform I build. Each marker in it is a pull request in this
 |  | Node agent | [kubelet uses the last definition of a duplicated key in env files](https://github.com/kubernetes/kubernetes/pull/143947) | <kbd>in review</kbd> |
 |  | Node agent | [Kubernetes docs for env file syntax and optional FileKeyRef](https://github.com/kubernetes/website/pull/59013) | <kbd>merged</kbd> |
 |  | Pod network | [OVN-Kubernetes UDN host isolation degrades instead of failing node startup](https://github.com/ovn-kubernetes/ovn-kubernetes/pull/6735). The kubelet cgroup path is configurable, so it runs on hosts without systemd such as Talos | <kbd>merged</kbd> |
+|  | Pod network | [Fix CoreDNS image tag parsing in mcsapi-coredns-cfg](https://github.com/cilium/cilium/pull/50789) in cilium/cilium | <kbd>in review</kbd> |
 |  | Pod network | [Libovsdb/ops: return lookup errors from predicate deletes](https://github.com/ovn-kubernetes/ovn-kubernetes/pull/7519) in ovn-kubernetes/ovn-kubernetes | <kbd>in review</kbd> |
 |  | BGP to the host | [bird2 starts in Talos maintenance mode](https://github.com/siderolabs/extensions/pull/1067), so a BGP-to-host node gets its address before the container runtime runs | <kbd>merged</kbd> |
 |  | Immutable OS | [yip partition growth no longer mixes sectors and bytes](https://github.com/mudler/yip/pull/257) on Kairos nodes | <kbd>merged</kbd> |
 |  | Immutable OS | [kairos-init tries the epel-release package first on RHEL](https://github.com/kairos-io/kairos-init/pull/327) | <kbd>merged</kbd> |
 |  | Immutable OS | [kairos-init drops python3-pynvim from Debian base packages](https://github.com/kairos-io/kairos-init/pull/150) | <kbd>merged</kbd> |
 |  | Immutable OS | [Talos cloud controller manager docs show the kubelet patch for Talos v1.14](https://github.com/siderolabs/talos-cloud-controller-manager/pull/377) | <kbd>merged</kbd> |
-|  | Immutable OS | [Handle node delete tombstones in node ipam](https://github.com/siderolabs/talos-cloud-controller-manager/pull/380) in siderolabs/talos-cloud-controller-manager | <kbd>in review</kbd> |
+|  | Immutable OS | [Handle node delete tombstones in node ipam](https://github.com/siderolabs/talos-cloud-controller-manager/pull/380) in siderolabs/talos-cloud-controller-manager | <kbd>merged</kbd> |
 |  | Immutable OS | [Do not retry 401, 403 and 404 in image cache](https://github.com/siderolabs/talos/pull/15291) in siderolabs/talos | <kbd>merged</kbd> |
-|  | Immutable OS | [Do not read the key slot of an already open volume](https://github.com/siderolabs/talos/pull/15290) in siderolabs/talos | <kbd>in review</kbd> |
+|  | Immutable OS | [Verify the key of an already open encrypted volume](https://github.com/siderolabs/talos/pull/15290) in siderolabs/talos | <kbd>in review</kbd> |
 |  | Linux kernel | Talos kernel builds with [`CONFIG_XFRM_INTERFACE`](https://github.com/siderolabs/pkgs/pull/1663) for route-based IPsec | <kbd>merged</kbd> |
 |  | Linux kernel | Talos kernel builds with [`CONFIG_NFT_SOCKET`](https://github.com/siderolabs/pkgs/pull/1625) for socket matching in nftables | <kbd>merged</kbd> |
 |  | Linux kernel | [xfrm uses software GSO for inner tunnels](https://lore.kernel.org/netdev/?q=%22use+software+GSO+for+inner+tunnels%22) when the device has no crypto offload | <kbd>posted to netdev</kbd> |
 | **C** storage | Ceph | [ceph-csi Helm chart passes `POD_NAMESPACE`](https://github.com/ceph/ceph-csi/pull/5722), so the KMIP secret lookup for volume encryption finds its secret | <kbd>merged</kbd> |
-|  | Ceph | [Restore the csi.createCsiOperatorResources value](https://github.com/rook/rook/pull/19062) in rook/rook | <kbd>in review</kbd> |
+|  | Ceph | [Restore the csi.createCsiOperatorResources value](https://github.com/rook/rook/pull/19062) in rook/rook | <kbd>merged</kbd> |
 |  | Ceph | [Return an error when the mds scale down fails](https://github.com/rook/rook/pull/19059) in rook/rook | <kbd>in review</kbd> |
 |  | Ceph | [Handle get errors when scaling mds deployments](https://github.com/rook/rook/pull/19050) in rook/rook | <kbd>in review</kbd> |
 |  | Ceph | [Use int for the length checks in DecomposeCSIID](https://github.com/ceph/ceph-csi/pull/6825) in ceph/ceph-csi | <kbd>in review</kbd> |
@@ -97,7 +100,7 @@ The diagram is the platform I build. Each marker in it is a pull request in this
 |  | spidernet-io/spiderpool | [Handle tombstones in informer delete handlers](https://github.com/spidernet-io/spiderpool/pull/5943) in spidernet-io/spiderpool | <kbd>in review</kbd> |
 |  | kubernetes-sigs/cloud-provider-kind | [Handle tombstones in the Gateway delete handler](https://github.com/kubernetes-sigs/cloud-provider-kind/pull/509) in kubernetes-sigs/cloud-provider-kind | <kbd>in review</kbd> |
 |  | kubernetes/ingress-gce | [Handle tombstones in Ingress and Node delete handlers](https://github.com/kubernetes/ingress-gce/pull/3398) in kubernetes/ingress-gce | <kbd>in review</kbd> |
-|  | kubernetes/cloud-provider-aws | [Handle node tombstones in the delete handler](https://github.com/kubernetes/cloud-provider-aws/pull/1550) in kubernetes/cloud-provider-aws | <kbd>in review</kbd> |
+|  | kubernetes/cloud-provider-aws | [Handle node tombstones in the delete handler](https://github.com/kubernetes/cloud-provider-aws/pull/1550) in kubernetes/cloud-provider-aws | <kbd>merged</kbd> |
 |  | OpenKMIP/PyKMIP | [Allow the server to bind to an IPv6 address](https://github.com/OpenKMIP/PyKMIP/pull/745) in OpenKMIP/PyKMIP | <kbd>in review</kbd> |
 |  | prometheus-operator/prometheus-operator | [Validate regexp matchers in AlertmanagerConfig](https://github.com/prometheus-operator/prometheus-operator/pull/9071) in prometheus-operator/prometheus-operator | <kbd>merged</kbd> |
 
@@ -160,7 +163,7 @@ Compliance           # ISO 27001, VDS 3473, BSI IT-Grundschutz, NIS2, KRITIS,
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-  <img alt="GitHub activity of Usman Malik. 34 pull requests merged in 29 upstream projects and 2,237 contributions in the last year. Top languages by contribution are Go 51%, Shell 15%, HCL 10%." src="assets/stats-light.svg">
+  <img alt="GitHub activity of Usman Malik. 38 pull requests merged in 31 upstream projects and 2,252 contributions in the last year. Top languages by contribution are Go 54%, Shell 14%, HCL 9%." src="assets/stats-light.svg">
 </picture>
 
 <picture>
