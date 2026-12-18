@@ -76,7 +76,7 @@ The diagram is the platform I build. Each marker in it is a pull request in this
 |  | Node agent | [kubelet uses the last definition of a duplicated key in env files](https://github.com/kubernetes/kubernetes/pull/143947) | <kbd>in review</kbd> |
 |  | Node agent | [Kubernetes docs for env file syntax and optional FileKeyRef](https://github.com/kubernetes/website/pull/59013) | <kbd>merged</kbd> |
 |  | Pod network | [OVN-Kubernetes UDN host isolation degrades instead of failing node startup](https://github.com/ovn-kubernetes/ovn-kubernetes/pull/6735). The kubelet cgroup path is configurable, so it runs on hosts without systemd such as Talos | <kbd>merged</kbd> |
-|  | Pod network | [Fix CoreDNS image tag parsing in mcsapi-coredns-cfg](https://github.com/cilium/cilium/pull/50789) in cilium/cilium | <kbd>in review</kbd> |
+|  | Pod network | [Fix CoreDNS image tag parsing in mcsapi-coredns-cfg](https://github.com/cilium/cilium/pull/50789) in cilium/cilium | <kbd>merged</kbd> |
 |  | Pod network | [Libovsdb/ops: return lookup errors from predicate deletes](https://github.com/ovn-kubernetes/ovn-kubernetes/pull/7519) in ovn-kubernetes/ovn-kubernetes | <kbd>in review</kbd> |
 |  | BGP to the host | [bird2 starts in Talos maintenance mode](https://github.com/siderolabs/extensions/pull/1067), so a BGP-to-host node gets its address before the container runtime runs | <kbd>merged</kbd> |
 |  | Immutable OS | [yip partition growth no longer mixes sectors and bytes](https://github.com/mudler/yip/pull/257) on Kairos nodes | <kbd>merged</kbd> |
@@ -93,11 +93,18 @@ The diagram is the platform I build. Each marker in it is a pull request in this
 |  | Ceph | [Restore the csi.createCsiOperatorResources value](https://github.com/rook/rook/pull/19062) in rook/rook | <kbd>merged</kbd> |
 |  | Ceph | [Return an error when the mds scale down fails](https://github.com/rook/rook/pull/19059) in rook/rook | <kbd>in review</kbd> |
 |  | Ceph | [Handle get errors when scaling mds deployments](https://github.com/rook/rook/pull/19050) in rook/rook | <kbd>in review</kbd> |
-|  | Ceph | [Use int for the length checks in DecomposeCSIID](https://github.com/ceph/ceph-csi/pull/6825) in ceph/ceph-csi | <kbd>in review</kbd> |
+|  | Ceph | [Use int for the length checks in DecomposeCSIID](https://github.com/ceph/ceph-csi/pull/6825) in ceph/ceph-csi | <kbd>merged</kbd> |
 |  | Replicated block | [Copy the node before adding a taint](https://github.com/piraeusdatastore/piraeus-ha-controller/pull/164) in piraeusdatastore/piraeus-ha-controller | <kbd>in review</kbd> |
 |  | Backup | [csi-provisioner starts the snapshot finalizer sweep once the VolumeSnapshot API is served](https://github.com/kubernetes-csi/external-provisioner/pull/1628) | <kbd>in review</kbd> |
-| **Other upstream work** | cncf/gitdm | [Update affiliation for imusmanmalik](https://github.com/cncf/gitdm/pull/1356) in cncf/gitdm | <kbd>in review</kbd> |
-|  | spidernet-io/spiderpool | [Handle tombstones in informer delete handlers](https://github.com/spidernet-io/spiderpool/pull/5943) in spidernet-io/spiderpool | <kbd>in review</kbd> |
+| **Other upstream work** | kubernetes/cloud-provider-aws | [Automated cherry pick of \#1550: tagging: handle node tombstones in the delete handler](https://github.com/kubernetes/cloud-provider-aws/pull/1557) in kubernetes/cloud-provider-aws | <kbd>merged</kbd> |
+|  | kubernetes/cloud-provider-aws | [Automated cherry pick of \#1550: tagging: handle node tombstones in the delete handler](https://github.com/kubernetes/cloud-provider-aws/pull/1556) in kubernetes/cloud-provider-aws | <kbd>merged</kbd> |
+|  | kubernetes/cloud-provider-aws | [Automated cherry pick of \#1550: tagging: handle node tombstones in the delete handler](https://github.com/kubernetes/cloud-provider-aws/pull/1555) in kubernetes/cloud-provider-aws | <kbd>merged</kbd> |
+|  | kubernetes/cloud-provider-aws | [Automated cherry pick of \#1550: tagging: handle node tombstones in the delete handler](https://github.com/kubernetes/cloud-provider-aws/pull/1554) in kubernetes/cloud-provider-aws | <kbd>merged</kbd> |
+|  | kubernetes/cloud-provider-aws | [Automated cherry pick of \#1550: tagging: handle node tombstones in the delete handler](https://github.com/kubernetes/cloud-provider-aws/pull/1553) in kubernetes/cloud-provider-aws | <kbd>merged</kbd> |
+|  | kubernetes/cloud-provider-aws | [Automated cherry pick of \#1550: tagging: handle node tombstones in the delete handler](https://github.com/kubernetes/cloud-provider-aws/pull/1552) in kubernetes/cloud-provider-aws | <kbd>in review</kbd> |
+|  | kubernetes/cloud-provider-aws | [Automated cherry pick of \#1550: tagging: handle node tombstones in the delete handler](https://github.com/kubernetes/cloud-provider-aws/pull/1551) in kubernetes/cloud-provider-aws | <kbd>merged</kbd> |
+|  | cncf/gitdm | [Update affiliation for imusmanmalik](https://github.com/cncf/gitdm/pull/1356) in cncf/gitdm | <kbd>in review</kbd> |
+|  | spidernet-io/spiderpool | [Handle tombstones in informer delete handlers](https://github.com/spidernet-io/spiderpool/pull/5943) in spidernet-io/spiderpool | <kbd>merged</kbd> |
 |  | kubernetes-sigs/cloud-provider-kind | [Handle tombstones in the Gateway delete handler](https://github.com/kubernetes-sigs/cloud-provider-kind/pull/509) in kubernetes-sigs/cloud-provider-kind | <kbd>in review</kbd> |
 |  | kubernetes/ingress-gce | [Handle tombstones in Ingress and Node delete handlers](https://github.com/kubernetes/ingress-gce/pull/3398) in kubernetes/ingress-gce | <kbd>in review</kbd> |
 |  | kubernetes/cloud-provider-aws | [Handle node tombstones in the delete handler](https://github.com/kubernetes/cloud-provider-aws/pull/1550) in kubernetes/cloud-provider-aws | <kbd>merged</kbd> |
@@ -163,7 +170,7 @@ Compliance           # ISO 27001, VDS 3473, BSI IT-Grundschutz, NIS2, KRITIS,
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-  <img alt="GitHub activity of Usman Malik. 38 pull requests merged in 31 upstream projects and 2,252 contributions in the last year. Top languages by contribution are Go 54%, Shell 14%, HCL 9%." src="assets/stats-light.svg">
+  <img alt="GitHub activity of Usman Malik. 47 pull requests merged in 33 upstream projects and 2,262 contributions in the last year. Top languages by contribution are Go 57%, Shell 13%, HCL 9%." src="assets/stats-light.svg">
 </picture>
 
 <picture>
