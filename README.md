@@ -85,7 +85,7 @@ The diagram is the platform I build. Each marker in it is a pull request in this
 |  | Immutable OS | [Talos cloud controller manager docs show the kubelet patch for Talos v1.14](https://github.com/siderolabs/talos-cloud-controller-manager/pull/377) | <kbd>merged</kbd> |
 |  | Immutable OS | [Handle node delete tombstones in node ipam](https://github.com/siderolabs/talos-cloud-controller-manager/pull/380) in siderolabs/talos-cloud-controller-manager | <kbd>merged</kbd> |
 |  | Immutable OS | [Do not retry 401, 403 and 404 in image cache](https://github.com/siderolabs/talos/pull/15291) in siderolabs/talos | <kbd>merged</kbd> |
-|  | Immutable OS | [Verify the key of an already open encrypted volume](https://github.com/siderolabs/talos/pull/15290) in siderolabs/talos | <kbd>in review</kbd> |
+|  | Immutable OS | [Verify the key of an already open encrypted volume](https://github.com/siderolabs/talos/pull/15290) in siderolabs/talos | <kbd>merged</kbd> |
 |  | Linux kernel | Talos kernel builds with [`CONFIG_XFRM_INTERFACE`](https://github.com/siderolabs/pkgs/pull/1663) for route-based IPsec | <kbd>merged</kbd> |
 |  | Linux kernel | Talos kernel builds with [`CONFIG_NFT_SOCKET`](https://github.com/siderolabs/pkgs/pull/1625) for socket matching in nftables | <kbd>merged</kbd> |
 |  | Linux kernel | [xfrm uses software GSO for inner tunnels](https://lore.kernel.org/netdev/?q=%22use+software+GSO+for+inner+tunnels%22) when the device has no crypto offload | <kbd>posted to netdev</kbd> |
@@ -94,16 +94,16 @@ The diagram is the platform I build. Each marker in it is a pull request in this
 |  | Ceph | [Return an error when the mds scale down fails](https://github.com/rook/rook/pull/19059) in rook/rook | <kbd>in review</kbd> |
 |  | Ceph | [Handle get errors when scaling mds deployments](https://github.com/rook/rook/pull/19050) in rook/rook | <kbd>in review</kbd> |
 |  | Ceph | [Use int for the length checks in DecomposeCSIID](https://github.com/ceph/ceph-csi/pull/6825) in ceph/ceph-csi | <kbd>merged</kbd> |
-|  | Replicated block | [Copy the node before adding a taint](https://github.com/piraeusdatastore/piraeus-ha-controller/pull/164) in piraeusdatastore/piraeus-ha-controller | <kbd>in review</kbd> |
+|  | Replicated block | [Copy the node before adding a taint](https://github.com/piraeusdatastore/piraeus-ha-controller/pull/164) in piraeusdatastore/piraeus-ha-controller | <kbd>merged</kbd> |
 |  | Backup | [csi-provisioner starts the snapshot finalizer sweep once the VolumeSnapshot API is served](https://github.com/kubernetes-csi/external-provisioner/pull/1628) | <kbd>in review</kbd> |
 | **Other upstream work** | kubernetes/cloud-provider-aws | [Automated cherry pick of \#1550: tagging: handle node tombstones in the delete handler](https://github.com/kubernetes/cloud-provider-aws/pull/1557) in kubernetes/cloud-provider-aws | <kbd>merged</kbd> |
 |  | kubernetes/cloud-provider-aws | [Automated cherry pick of \#1550: tagging: handle node tombstones in the delete handler](https://github.com/kubernetes/cloud-provider-aws/pull/1556) in kubernetes/cloud-provider-aws | <kbd>merged</kbd> |
 |  | kubernetes/cloud-provider-aws | [Automated cherry pick of \#1550: tagging: handle node tombstones in the delete handler](https://github.com/kubernetes/cloud-provider-aws/pull/1555) in kubernetes/cloud-provider-aws | <kbd>merged</kbd> |
 |  | kubernetes/cloud-provider-aws | [Automated cherry pick of \#1550: tagging: handle node tombstones in the delete handler](https://github.com/kubernetes/cloud-provider-aws/pull/1554) in kubernetes/cloud-provider-aws | <kbd>merged</kbd> |
 |  | kubernetes/cloud-provider-aws | [Automated cherry pick of \#1550: tagging: handle node tombstones in the delete handler](https://github.com/kubernetes/cloud-provider-aws/pull/1553) in kubernetes/cloud-provider-aws | <kbd>merged</kbd> |
-|  | kubernetes/cloud-provider-aws | [Automated cherry pick of \#1550: tagging: handle node tombstones in the delete handler](https://github.com/kubernetes/cloud-provider-aws/pull/1552) in kubernetes/cloud-provider-aws | <kbd>in review</kbd> |
+|  | kubernetes/cloud-provider-aws | [Automated cherry pick of \#1550: tagging: handle node tombstones in the delete handler](https://github.com/kubernetes/cloud-provider-aws/pull/1552) in kubernetes/cloud-provider-aws | <kbd>merged</kbd> |
 |  | kubernetes/cloud-provider-aws | [Automated cherry pick of \#1550: tagging: handle node tombstones in the delete handler](https://github.com/kubernetes/cloud-provider-aws/pull/1551) in kubernetes/cloud-provider-aws | <kbd>merged</kbd> |
-|  | cncf/gitdm | [Update affiliation for imusmanmalik](https://github.com/cncf/gitdm/pull/1356) in cncf/gitdm | <kbd>in review</kbd> |
+|  | cncf/gitdm | [Update affiliation for imusmanmalik](https://github.com/cncf/gitdm/pull/1356) in cncf/gitdm | <kbd>merged</kbd> |
 |  | spidernet-io/spiderpool | [Handle tombstones in informer delete handlers](https://github.com/spidernet-io/spiderpool/pull/5943) in spidernet-io/spiderpool | <kbd>merged</kbd> |
 |  | kubernetes-sigs/cloud-provider-kind | [Handle tombstones in the Gateway delete handler](https://github.com/kubernetes-sigs/cloud-provider-kind/pull/509) in kubernetes-sigs/cloud-provider-kind | <kbd>in review</kbd> |
 |  | kubernetes/ingress-gce | [Handle tombstones in Ingress and Node delete handlers](https://github.com/kubernetes/ingress-gce/pull/3398) in kubernetes/ingress-gce | <kbd>in review</kbd> |
@@ -170,7 +170,7 @@ Compliance           # ISO 27001, VDS 3473, BSI IT-Grundschutz, NIS2, KRITIS,
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-  <img alt="GitHub activity of Usman Malik. 47 pull requests merged in 33 upstream projects and 2,262 contributions in the last year. Top languages by contribution are Go 57%, Shell 13%, HCL 9%." src="assets/stats-light.svg">
+  <img alt="GitHub activity of Usman Malik. 51 pull requests merged in 35 upstream projects and 2,268 contributions in the last year. Top languages by contribution are Go 57%, Shell 13%, HCL 8%." src="assets/stats-light.svg">
 </picture>
 
 <picture>
