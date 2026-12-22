@@ -1,5 +1,5 @@
 # Devices with pull: true are local mirrors of the central plane.
-# Source for the rack diagram and the "Upstream fixes, rack by rack" table in
+# Source for the rack diagram and the "Upstream contributions" tables in
 # README.md. racks.py reads the live state of every PR on each run. Merged and
 # open PRs get a marker and a table row, closed PRs drop out of both.
 # In "change", {url} is replaced with the PR link.
@@ -7,6 +7,7 @@
 # "repos" pattern matches, label rules first, then exact names, then globs.
 # A label rule matches when the PR has any of its labels. PRs that match no
 # device land under "Other upstream work". List a PR under "ignored" to hide it.
+# Cherry-picks to release branches are skipped.
 racks:
   - id: A
     role: control plane
@@ -283,3 +284,4 @@ ignored:
   - https://github.com/kubeovn/kube-ovn/pull/1610
   - https://github.com/kubevirt/user-guide/pull/545
   - https://github.com/prometheus-community/helm-charts/pull/1487
+  - https://github.com/cncf/gitdm/pull/1356

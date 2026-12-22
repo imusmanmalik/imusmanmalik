@@ -16,11 +16,13 @@ import yaml
 
 from common import LOGIN, ROOT, THEMES, Fonts, graphql, write_svg
 
-TABLE_HEADING = "## Open source contributions to Kubernetes, KubeVirt, Talos Linux and Ceph"
+TABLE_HEADING = "## Upstream contributions"
 OTHER = "Other upstream work"
 TITLE_MAX = 120
-# Conventional commit prefix such as "fix(hostsensor): " or "docs: ".
-COMMIT_PREFIX = re.compile(r"^[a-z]+(\([^)]*\))?!?:\s*")
+# Leading emoji, ":bug:" codes, and one-word prefixes such as "fix(hostsensor): " or "libovsdb/ops: ".
+TITLE_PREFIX = re.compile(r"^(?:[^\w\s\x00-\x7f]+\s*|:[a-z0-9_+-]+:\s*|[\w./-]+(?:\([^)]*\))?!?:\s+)+")
+# Release branch backports repeat a pull request that already has its own row.
+CHERRY_PICK = re.compile(r"^(?:\[[^\]]*\]\s*)?(?:automated )?cherry[- ]pick of ", re.IGNORECASE)
 
 SIZES = {
     "dev": ("sans-med", 13.5, 0),
@@ -138,13 +140,13 @@ def match_device(pr, rules):
 
 
 def auto_change(pr):
-    title = COMMIT_PREFIX.sub("", pr["title"].strip())
+    title = TITLE_PREFIX.sub("", pr["title"].strip())
     title = title[:1].upper() + title[1:]
     # Upstream maintainers can edit titles, so nothing in one may become a link, image or tag.
     title = title[:TITLE_MAX].rstrip()
     title = re.sub(r"([\\`*_{}\[\]()#!|~])", r"\\\1", title)
     title = title.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-    return f"[{title}]({{url}}) in {pr['repo']}"
+    return f"[{title}]({{url}})"
 
 
 def place_upstream(racks, ignored, upstream):
@@ -153,7 +155,7 @@ def place_upstream(racks, ignored, upstream):
     states = {}
     other = []
     for pr in upstream:
-        if pr["url"] in known or pr["state"] == "CLOSED":
+        if pr["url"] in known or pr["state"] == "CLOSED" or CHERRY_PICK.match(pr["title"]):
             continue
         states[pr["url"]] = pr["state"]
         entry = {"url": pr["url"], "change": auto_change(pr), "repo": pr["repo"]}
@@ -161,6 +163,7 @@ def place_upstream(racks, ignored, upstream):
         if device is None:
             other.append(entry)
         else:
+            entry["change"] += f" in {pr['repo']}"
             device.setdefault("prs", []).append(entry)
     return states, other
 
@@ -384,35 +387,66 @@ def build_svg(theme, fonts, racks, states):
     return svg, overflow
 
 
-def table_markdown(racks, states, other):
+def table_rows(groups):
+    """Return one row per change, with the group label on the first row of each group only."""
     rows = []
+    for label, entries in groups:
+        for n, cells in enumerate(entries):
+            rows.append("| " + " | ".join([label if n == 0 else "", *cells]) + " |")
+    return rows
+
+
+def table_markdown(racks, states, other):
+    merged = []
+    pending = []
+
+    def add_group(label, entries):
+        done = []
+        waiting = []
+        for component, entry in entries:
+            change = entry["change"].replace("{url}", entry["url"])
+            if "where" in entry:
+                waiting.append((component, change, f"<kbd>posted to {entry['where']}</kbd>"))
+            elif states[entry["url"]] == "MERGED":
+                done.append((component, change))
+            elif states[entry["url"]] == "OPEN":
+                waiting.append((component, change, "<kbd>in review</kbd>"))
+        merged.append((label, done))
+        pending.append((label, waiting))
+
     for rack in racks:
-        first = True
-        for device in rack["devices"]:
-            entries = [(pr, "merged" if states[pr["url"]] == "MERGED" else "in review")
-                       for pr in device.get("prs", []) if states[pr["url"]] != "CLOSED"]
-            entries += [(post, f"posted to {post['where']}") for post in device.get("posted", [])]
-            for entry, state in entries:
-                label = f"**{rack['id']}** {rack['role']}" if first else ""
-                first = False
-                change = entry["change"].replace("{url}", entry["url"])
-                rows.append(f"| {label} | {device['name']} | {change} | <kbd>{state}</kbd> |")
-    for n, entry in enumerate(other):
-        label = f"**{OTHER}**" if n == 0 else ""
-        state = "merged" if states[entry["url"]] == "MERGED" else "in review"
-        change = entry["change"].replace("{url}", entry["url"])
-        rows.append(f"| {label} | {entry['repo']} | {change} | <kbd>{state}</kbd> |")
-    return "\n".join([
+        add_group(f"**{rack['id']}** {rack['role']}", [
+            (device["name"], entry)
+            for device in rack["devices"]
+            for entry in device.get("prs", []) + device.get("posted", [])
+        ])
+    add_group(f"**{OTHER}**", [(entry["repo"], entry) for entry in other])
+
+    lines = [
         TABLE_HEADING,
         "",
-        "The diagram is the platform I build. Each marker in it is a pull request in this table.",
+        "My upstream work covers Kubernetes, KubeVirt, Talos Linux, OVN-Kubernetes, Ceph and the Linux kernel. "
+        "The diagram is the platform I build, and each green marker in it is a change listed here. This table has the merged ones.",
         "",
-        "| Rack | Component | What changed | State |",
-        "| :-- | :-- | :-- | :-- |",
-        *rows,
+        "| Rack | Component | What changed |",
+        "| :-- | :-- | :-- |",
+        *table_rows(merged),
         "",
-        "",
-    ])
+    ]
+    pending_rows = table_rows(pending)
+    if pending_rows:
+        lines += [
+            "<details>",
+            f"<summary>In review ({len(pending_rows)})</summary>",
+            "",
+            "| Rack | Component | What changed | State |",
+            "| :-- | :-- | :-- | :-- |",
+            *pending_rows,
+            "",
+            "</details>",
+            "",
+        ]
+    return "\n".join([*lines, ""])
 
 
 def update_readme(table):
