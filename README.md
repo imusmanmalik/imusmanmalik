@@ -78,6 +78,7 @@ My upstream work covers Kubernetes, KubeVirt, Talos Linux, OVN-Kubernetes, Ceph 
 |  | Linux kernel | Talos kernel builds with [`CONFIG_XFRM_INTERFACE`](https://github.com/siderolabs/pkgs/pull/1663) for route-based IPsec |
 |  | Linux kernel | Talos kernel builds with [`CONFIG_NFT_SOCKET`](https://github.com/siderolabs/pkgs/pull/1625) for socket matching in nftables |
 | **C** storage | Ceph | [ceph-csi Helm chart passes `POD_NAMESPACE`](https://github.com/ceph/ceph-csi/pull/5722), so the KMIP secret lookup for volume encryption finds its secret |
+|  | Ceph | [Add affinity value for the operator deployment](https://github.com/rook/rook/pull/19116) in rook/rook |
 |  | Ceph | [Restore the csi.createCsiOperatorResources value](https://github.com/rook/rook/pull/19062) in rook/rook |
 |  | Ceph | [Use int for the length checks in DecomposeCSIID](https://github.com/ceph/ceph-csi/pull/6825) in ceph/ceph-csi |
 |  | Replicated block | [Copy the node before adding a taint](https://github.com/piraeusdatastore/piraeus-ha-controller/pull/164) in piraeusdatastore/piraeus-ha-controller |
@@ -87,7 +88,7 @@ My upstream work covers Kubernetes, KubeVirt, Talos Linux, OVN-Kubernetes, Ceph 
 |  | prometheus-operator/prometheus-operator | [Validate regexp matchers in AlertmanagerConfig](https://github.com/prometheus-operator/prometheus-operator/pull/9071) |
 
 <details>
-<summary>In review (20)</summary>
+<summary>In review (19)</summary>
 
 | Rack | Component | What changed | State |
 | :-- | :-- | :-- | :-- |
@@ -103,8 +104,7 @@ My upstream work covers Kubernetes, KubeVirt, Talos Linux, OVN-Kubernetes, Ceph 
 |  | Node agent | [kubelet uses the last definition of a duplicated key in env files](https://github.com/kubernetes/kubernetes/pull/143947) | <kbd>in review</kbd> |
 |  | Pod network | [Return lookup errors from predicate deletes](https://github.com/ovn-kubernetes/ovn-kubernetes/pull/7519) in ovn-kubernetes/ovn-kubernetes | <kbd>in review</kbd> |
 |  | Linux kernel | [xfrm uses software GSO for inner tunnels](https://lore.kernel.org/netdev/?q=%22use+software+GSO+for+inner+tunnels%22) when the device has no crypto offload | <kbd>posted to netdev</kbd> |
-| **C** storage | Ceph | [Add affinity value for the operator deployment](https://github.com/rook/rook/pull/19116) in rook/rook | <kbd>in review</kbd> |
-|  | Ceph | [Return an error when the mds scale down fails](https://github.com/rook/rook/pull/19059) in rook/rook | <kbd>in review</kbd> |
+| **C** storage | Ceph | [Return an error when the mds scale down fails](https://github.com/rook/rook/pull/19059) in rook/rook | <kbd>in review</kbd> |
 |  | Ceph | [Handle get errors when scaling mds deployments](https://github.com/rook/rook/pull/19050) in rook/rook | <kbd>in review</kbd> |
 |  | Local NVMe | [Add wipeOnDelete storage class parameter](https://github.com/openebs/lvm-localpv/pull/573) in openebs/lvm-localpv | <kbd>in review</kbd> |
 |  | Local NVMe | [Note that deleted data stays on thick volumes](https://github.com/openebs/lvm-localpv/pull/572) in openebs/lvm-localpv | <kbd>in review</kbd> |
@@ -173,7 +173,7 @@ Compliance           # ISO 27001, VDS 3473, BSI IT-Grundschutz, NIS2, KRITIS,
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-  <img alt="GitHub activity of Usman Malik. 52 pull requests merged in 36 upstream projects and 2,279 contributions in the last year. Top languages by contribution are Go 58%, Shell 13%, HCL 8%." src="assets/stats-light.svg">
+  <img alt="GitHub activity of Usman Malik. 53 pull requests merged in 36 upstream projects and 2,284 contributions in the last year. Top languages by contribution are Go 58%, Shell 13%, HCL 9%." src="assets/stats-light.svg">
 </picture>
 
 <picture>
