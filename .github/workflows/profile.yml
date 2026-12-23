@@ -32,12 +32,13 @@ jobs:
 
       - run: pip install -r render/requirements.txt
 
-      - name: Render racks, upstream table and stats
+      - name: Render racks, upstream table, stats and badges
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python render/racks.py
           python render/stats.py
+          python render/badges.py
 
       - name: Commit changed assets
         env:
