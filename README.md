@@ -177,10 +177,13 @@ Compliance           # ISO 27001, VDS 3473, BSI IT-Grundschutz, NIS2, KRITIS,
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/imusmanmalik/imusmanmalik/output/snake-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/imusmanmalik/imusmanmalik/output/snake.svg">
-  <img alt="Snake eating the GitHub contribution graph of Usman Malik" src="https://raw.githubusercontent.com/imusmanmalik/imusmanmalik/output/snake.svg">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://imusmanmalik.github.io/imusmanmalik/heal-dark-small.svg">
+  <source media="(max-width: 600px)" srcset="https://imusmanmalik.github.io/imusmanmalik/heal-light-small.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://imusmanmalik.github.io/imusmanmalik/heal-dark.svg">
+  <img alt="GitHub contribution graph of Usman Malik where days fail and heal, drawn by mendgraph" src="https://imusmanmalik.github.io/imusmanmalik/heal-light.svg">
 </picture>
+
+Drawn by [mendgraph](https://github.com/imusmanmalik/mendgraph), my own action for a contribution graph that heals itself.
 
 ## Kubernetes consulting for private and sovereign cloud
 
