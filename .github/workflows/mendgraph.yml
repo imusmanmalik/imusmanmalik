@@ -17,7 +17,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: imusmanmalik/mendgraph@2c5803b9e4c499cc0f4c305c33f94c4b7d372209 # v1.0.0
+      - uses: imusmanmalik/mendgraph@185ef16f0e66eca5dc8bd957d85db652459ebf7b # v1.0.1
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: mendgraph
