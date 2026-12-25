@@ -82,13 +82,15 @@ My upstream work covers Kubernetes, KubeVirt, Talos Linux, OVN-Kubernetes, Ceph 
 |  | Ceph | [Restore the csi.createCsiOperatorResources value](https://github.com/rook/rook/pull/19062) in rook/rook |
 |  | Ceph | [Use int for the length checks in DecomposeCSIID](https://github.com/ceph/ceph-csi/pull/6825) in ceph/ceph-csi |
 |  | Replicated block | [Copy the node before adding a taint](https://github.com/piraeusdatastore/piraeus-ha-controller/pull/164) in piraeusdatastore/piraeus-ha-controller |
+|  | Local NVMe | [Align plain manifests with helm chart](https://github.com/openebs/lvm-localpv/pull/574) in openebs/lvm-localpv |
+|  | Local NVMe | [Note that deleted data stays on thick volumes](https://github.com/openebs/lvm-localpv/pull/572) in openebs/lvm-localpv |
 | **Other upstream work** | spidernet-io/spiderpool | [Handle tombstones in informer delete handlers](https://github.com/spidernet-io/spiderpool/pull/5943) |
 |  | kubernetes-sigs/cloud-provider-kind | [Handle tombstones in the Gateway delete handler](https://github.com/kubernetes-sigs/cloud-provider-kind/pull/509) |
 |  | kubernetes/cloud-provider-aws | [Handle node tombstones in the delete handler](https://github.com/kubernetes/cloud-provider-aws/pull/1550) |
 |  | prometheus-operator/prometheus-operator | [Validate regexp matchers in AlertmanagerConfig](https://github.com/prometheus-operator/prometheus-operator/pull/9071) |
 
 <details>
-<summary>In review (20)</summary>
+<summary>In review (18)</summary>
 
 | Rack | Component | What changed | State |
 | :-- | :-- | :-- | :-- |
@@ -106,9 +108,7 @@ My upstream work covers Kubernetes, KubeVirt, Talos Linux, OVN-Kubernetes, Ceph 
 |  | Linux kernel | [xfrm uses software GSO for inner tunnels](https://lore.kernel.org/netdev/?q=%22use+software+GSO+for+inner+tunnels%22) when the device has no crypto offload | <kbd>posted to netdev</kbd> |
 | **C** storage | Ceph | [Return an error when the mds scale down fails](https://github.com/rook/rook/pull/19059) in rook/rook | <kbd>in review</kbd> |
 |  | Ceph | [Handle get errors when scaling mds deployments](https://github.com/rook/rook/pull/19050) in rook/rook | <kbd>in review</kbd> |
-|  | Local NVMe | [Align plain manifests with helm chart](https://github.com/openebs/lvm-localpv/pull/574) in openebs/lvm-localpv | <kbd>in review</kbd> |
 |  | Local NVMe | [Add wipeOnDelete storage class parameter](https://github.com/openebs/lvm-localpv/pull/573) in openebs/lvm-localpv | <kbd>in review</kbd> |
-|  | Local NVMe | [Note that deleted data stays on thick volumes](https://github.com/openebs/lvm-localpv/pull/572) in openebs/lvm-localpv | <kbd>in review</kbd> |
 |  | Backup | [csi-provisioner starts the snapshot finalizer sweep once the VolumeSnapshot API is served](https://github.com/kubernetes-csi/external-provisioner/pull/1628) | <kbd>in review</kbd> |
 | **Other upstream work** | kubernetes/ingress-gce | [Handle tombstones in Ingress and Node delete handlers](https://github.com/kubernetes/ingress-gce/pull/3398) | <kbd>in review</kbd> |
 |  | OpenKMIP/PyKMIP | [Allow the server to bind to an IPv6 address](https://github.com/OpenKMIP/PyKMIP/pull/745) | <kbd>in review</kbd> |
@@ -174,7 +174,7 @@ Compliance           # ISO 27001, VDS 3473, BSI IT-Grundschutz, NIS2, KRITIS,
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-  <img alt="GitHub activity of Usman Malik. 53 pull requests merged in 36 upstream projects and 2,297 contributions in the last year. Top languages by contribution are Go 57%, Shell 13%, Python 10%." src="assets/stats-light.svg">
+  <img alt="GitHub activity of Usman Malik. 55 pull requests merged in 37 upstream projects and 2,302 contributions in the last year. Top languages by contribution are Go 58%, Shell 12%, Python 9%." src="assets/stats-light.svg">
 </picture>
 
 <picture>
