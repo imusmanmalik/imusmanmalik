@@ -90,7 +90,7 @@ My upstream work covers Kubernetes, KubeVirt, Talos Linux, OVN-Kubernetes, Ceph 
 |  | prometheus-operator/prometheus-operator | [Validate regexp matchers in AlertmanagerConfig](https://github.com/prometheus-operator/prometheus-operator/pull/9071) |
 
 <details>
-<summary>In review (18)</summary>
+<summary>In review (19)</summary>
 
 | Rack | Component | What changed | State |
 | :-- | :-- | :-- | :-- |
@@ -108,6 +108,7 @@ My upstream work covers Kubernetes, KubeVirt, Talos Linux, OVN-Kubernetes, Ceph 
 |  | Linux kernel | [xfrm uses software GSO for inner tunnels](https://lore.kernel.org/netdev/?q=%22use+software+GSO+for+inner+tunnels%22) when the device has no crypto offload | <kbd>posted to netdev</kbd> |
 | **C** storage | Ceph | [Return an error when the mds scale down fails](https://github.com/rook/rook/pull/19059) in rook/rook | <kbd>in review</kbd> |
 |  | Ceph | [Handle get errors when scaling mds deployments](https://github.com/rook/rook/pull/19050) in rook/rook | <kbd>in review</kbd> |
+|  | Local NVMe | [Clear a LocalPV-LVM volume on delete](https://github.com/openebs/openebs/pull/4394) in openebs/openebs | <kbd>in review</kbd> |
 |  | Local NVMe | [Add wipeOnDelete storage class parameter](https://github.com/openebs/lvm-localpv/pull/573) in openebs/lvm-localpv | <kbd>in review</kbd> |
 |  | Backup | [csi-provisioner starts the snapshot finalizer sweep once the VolumeSnapshot API is served](https://github.com/kubernetes-csi/external-provisioner/pull/1628) | <kbd>in review</kbd> |
 | **Other upstream work** | kubernetes/ingress-gce | [Handle tombstones in Ingress and Node delete handlers](https://github.com/kubernetes/ingress-gce/pull/3398) | <kbd>in review</kbd> |
@@ -174,7 +175,7 @@ Compliance           # ISO 27001, VDS 3473, BSI IT-Grundschutz, NIS2, KRITIS,
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-  <img alt="GitHub activity of Usman Malik. 55 pull requests merged in 37 upstream projects and 2,301 contributions in the last year. Top languages by contribution are Go 58%, Shell 13%, Python 9%." src="assets/stats-light.svg">
+  <img alt="GitHub activity of Usman Malik. 55 pull requests merged in 37 upstream projects and 2,312 contributions in the last year. Top languages by contribution are Go 58%, Shell 13%, Python 9%." src="assets/stats-light.svg">
 </picture>
 
 <picture>
