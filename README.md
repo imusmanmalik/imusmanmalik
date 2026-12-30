@@ -90,7 +90,7 @@ My upstream work covers Kubernetes, KubeVirt, Talos Linux, OVN-Kubernetes, Ceph 
 |  | prometheus-operator/prometheus-operator | [Validate regexp matchers in AlertmanagerConfig](https://github.com/prometheus-operator/prometheus-operator/pull/9071) |
 
 <details>
-<summary>In review (19)</summary>
+<summary>In review (20)</summary>
 
 | Rack | Component | What changed | State |
 | :-- | :-- | :-- | :-- |
@@ -101,6 +101,7 @@ My upstream work covers Kubernetes, KubeVirt, Talos Linux, OVN-Kubernetes, Ceph 
 |  | Secrets and PKI | [Reset the FileCertificateSource failure count after a good reload](https://github.com/cert-manager/cert-manager/pull/9755) in cert-manager/cert-manager | <kbd>in review</kbd> |
 | **B** compute | GPU inference and batch | [DRA scheduler skips the extended resource claim on device plugin nodes](https://github.com/kubernetes/kubernetes/pull/144341) | <kbd>in review</kbd> |
 |  | VMs and microVMs | [Bug report](https://github.com/kubevirt/kubevirt/issues/19782) and [fix](https://github.com/kubevirt/kubevirt/pull/19783) for a KubeVirt live migration that fails on the way back to its source node | <kbd>in review</kbd> |
+|  | VMs and microVMs | [Virt-controller, virt-operator: handle tombstones in the remaining delete handlers](https://github.com/kubevirt/kubevirt/pull/20657) in kubevirt/kubevirt | <kbd>in review</kbd> |
 |  | VMs and microVMs | [Handle tombstones in the ResourceQuota delete handler](https://github.com/kubevirt/kubevirt/pull/20339) in kubevirt/kubevirt | <kbd>in review</kbd> |
 |  | VMs and microVMs | [Match launcher pods of VMIs with long names](https://github.com/kubevirt/kubevirt/pull/20338) in kubevirt/kubevirt | <kbd>in review</kbd> |
 |  | Node agent | [kubelet uses the last definition of a duplicated key in env files](https://github.com/kubernetes/kubernetes/pull/143947) | <kbd>in review</kbd> |
@@ -175,7 +176,7 @@ Compliance           # ISO 27001, VDS 3473, BSI IT-Grundschutz, NIS2, KRITIS,
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-  <img alt="GitHub activity of Usman Malik. 55 pull requests merged in 37 upstream projects and 2,312 contributions in the last year. Top languages by contribution are Go 58%, Shell 13%, Python 9%." src="assets/stats-light.svg">
+  <img alt="GitHub activity of Usman Malik. 55 pull requests merged in 37 upstream projects and 2,319 contributions in the last year. Top languages by contribution are Go 58%, Shell 12%, Python 9%." src="assets/stats-light.svg">
 </picture>
 
 <picture>
