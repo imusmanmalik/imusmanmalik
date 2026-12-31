@@ -84,13 +84,15 @@ My upstream work covers Kubernetes, KubeVirt, Talos Linux, OVN-Kubernetes, Ceph 
 |  | Replicated block | [Copy the node before adding a taint](https://github.com/piraeusdatastore/piraeus-ha-controller/pull/164) in piraeusdatastore/piraeus-ha-controller |
 |  | Local NVMe | [Align plain manifests with helm chart](https://github.com/openebs/lvm-localpv/pull/574) in openebs/lvm-localpv |
 |  | Local NVMe | [Note that deleted data stays on thick volumes](https://github.com/openebs/lvm-localpv/pull/572) in openebs/lvm-localpv |
-| **Other upstream work** | spidernet-io/spiderpool | [Handle tombstones in informer delete handlers](https://github.com/spidernet-io/spiderpool/pull/5943) |
+| **Other upstream work** | collectd/collectd | [Let the kernel pick the netlink address.](https://github.com/collectd/collectd/pull/4788) |
+|  | collectd/collectd | [Let the kernel pick the netlink address.](https://github.com/collectd/collectd/pull/4787) |
+|  | spidernet-io/spiderpool | [Handle tombstones in informer delete handlers](https://github.com/spidernet-io/spiderpool/pull/5943) |
 |  | kubernetes-sigs/cloud-provider-kind | [Handle tombstones in the Gateway delete handler](https://github.com/kubernetes-sigs/cloud-provider-kind/pull/509) |
 |  | kubernetes/cloud-provider-aws | [Handle node tombstones in the delete handler](https://github.com/kubernetes/cloud-provider-aws/pull/1550) |
 |  | prometheus-operator/prometheus-operator | [Validate regexp matchers in AlertmanagerConfig](https://github.com/prometheus-operator/prometheus-operator/pull/9071) |
 
 <details>
-<summary>In review (20)</summary>
+<summary>In review (23)</summary>
 
 | Rack | Component | What changed | State |
 | :-- | :-- | :-- | :-- |
@@ -112,7 +114,10 @@ My upstream work covers Kubernetes, KubeVirt, Talos Linux, OVN-Kubernetes, Ceph 
 |  | Local NVMe | [Clear a LocalPV-LVM volume on delete](https://github.com/openebs/openebs/pull/4394) in openebs/openebs | <kbd>in review</kbd> |
 |  | Local NVMe | [Add wipeOnDelete storage class parameter](https://github.com/openebs/lvm-localpv/pull/573) in openebs/lvm-localpv | <kbd>in review</kbd> |
 |  | Backup | [csi-provisioner starts the snapshot finalizer sweep once the VolumeSnapshot API is served](https://github.com/kubernetes-csi/external-provisioner/pull/1628) | <kbd>in review</kbd> |
-| **Other upstream work** | kubernetes/ingress-gce | [Handle tombstones in Ingress and Node delete handlers](https://github.com/kubernetes/ingress-gce/pull/3398) | <kbd>in review</kbd> |
+| **Other upstream work** | purpleidea/mgmt | [Let the kernel pick the netlink address](https://github.com/purpleidea/mgmt/pull/1025) | <kbd>in review</kbd> |
+|  | USBGuard/usbguard | [Let the kernel pick the netlink address](https://github.com/USBGuard/usbguard/pull/715) | <kbd>in review</kbd> |
+|  | libreswan/libreswan | [Let the kernel pick the netlink address](https://github.com/libreswan/libreswan/pull/3256) | <kbd>in review</kbd> |
+|  | kubernetes/ingress-gce | [Handle tombstones in Ingress and Node delete handlers](https://github.com/kubernetes/ingress-gce/pull/3398) | <kbd>in review</kbd> |
 |  | OpenKMIP/PyKMIP | [Allow the server to bind to an IPv6 address](https://github.com/OpenKMIP/PyKMIP/pull/745) | <kbd>in review</kbd> |
 
 </details>
@@ -176,7 +181,7 @@ Compliance           # ISO 27001, VDS 3473, BSI IT-Grundschutz, NIS2, KRITIS,
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-  <img alt="GitHub activity of Usman Malik. 55 pull requests merged in 37 upstream projects and 2,319 contributions in the last year. Top languages by contribution are Go 58%, Shell 12%, Python 9%." src="assets/stats-light.svg">
+  <img alt="GitHub activity of Usman Malik. 57 pull requests merged in 38 upstream projects and 2,339 contributions in the last year. Top languages by contribution are Go 55%, Shell 13%, Python 9%." src="assets/stats-light.svg">
 </picture>
 
 <picture>
